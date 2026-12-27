@@ -13,7 +13,7 @@
 章節 | 來源 | 理解程度
 :---:|---|:---:
 第 6～12 章程式與說明 | 由 AI（Claude）生成；題目、測試檔與 Jack OS 骨架來自 nand2tetris 官方 |  
-第 14 週總結 | 由 AI（Claude）生成草稿 |  
+第 14 週總結 | 由 AI（Claude）生成 |  
 
 參考：[課程 repo](https://github.com/ccc115a/co)、[nand2tetris](https://www.nand2tetris.org)
 
