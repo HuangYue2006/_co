@@ -15,11 +15,18 @@
  */
 class Output {
 
+    static int row, column;     // cursor position
+    static String number;       // buffer reused by printInt
+
     // Character map for displaying characters
     static Array charMaps; 
 
     /** Initializes the screen, and locates the cursor at the screen's top-left. */
     function void init() {
+        do Output.initMap();
+        let number = String.new(6);
+        do Output.moveCursor(0, 0);
+        return;
     }
 
     // Initializes the character map array
@@ -70,7 +77,7 @@ class Output {
         do Output.create(64,30,51,51,59,59,59,27,3,30,0,0);  // @
         do Output.create(63,30,51,51,24,12,12,0,12,12,0,0);  // ?
 
-        do Output.create(65,0,0,0,0,0,0,0,0,0,0,0);          // A ** TO BE FILLED **
+        do Output.create(65,12,30,51,51,63,51,51,51,51,0,0);  // A
         do Output.create(66,31,51,51,51,31,51,51,51,31,0,0); // B
         do Output.create(67,28,54,35,3,3,3,35,54,28,0,0);    // C
         do Output.create(68,15,27,51,51,51,51,51,27,15,0,0); // D
@@ -175,28 +182,109 @@ class Output {
     /** Moves the cursor to the j-th column of the i-th row,
      *  and erases the character displayed there. */
     function void moveCursor(int i, int j) {
+        if ((i < 0) | (i > 22) | (j < 0) | (j > 63)) {
+            do Sys.error(20);
+        }
+        let row = i;
+        let column = j;
+        do Output.draw(32);
+        return;
     }
 
     /** Displays the given character at the cursor location,
      *  and advances the cursor one column forward. */
     function void printChar(char c) {
+        if (c = String.newLine()) {
+            do Output.println();
+            return;
+        }
+        if (c = String.backSpace()) {
+            do Output.backSpace();
+            return;
+        }
+        do Output.draw(c);
+        if (column = 63) {
+            do Output.println();
+        } else {
+            let column = column + 1;
+        }
+        return;
     }
 
     /** displays the given string starting at the cursor location,
      *  and advances the cursor appropriately. */
     function void printString(String s) {
+        var int i, n;
+        let n = s.length();
+        while (i < n) {
+            do Output.printChar(s.charAt(i));
+            let i = i + 1;
+        }
+        return;
     }
 
     /** Displays the given integer starting at the cursor location,
      *  and advances the cursor appropriately. */
     function void printInt(int i) {
+        do number.setInt(i);
+        do Output.printString(number);
+        return;
     }
 
     /** Advances the cursor to the beginning of the next line. */
     function void println() {
+        let column = 0;
+        if (row = 22) {                     // past the last row: back to the top
+            let row = 0;
+        } else {
+            let row = row + 1;
+        }
+        return;
     }
 
     /** Moves the cursor one column back. */
     function void backSpace() {
+        if (column > 0) {
+            let column = column - 1;
+        } else {
+            if (row > 0) {
+                let row = row - 1;
+                let column = 63;
+            }
+        }
+        do Output.draw(32);
+        return;
+    }
+
+    // Draws c at the cursor without moving it. Each screen word holds two characters:
+    // even columns use the low byte, odd columns the high byte.
+    function void draw(char c) {
+        var Array map, address;
+        var int i, bits;
+        var boolean high;
+        let map = Output.getMap(c);
+        let address = 16384 + (row * 352) + (column / 2);   // 352 = 11 lines * 32 words
+        let high = (column & 1) = 1;
+        while (i < 11) {
+            let bits = map[i];
+            if (high) {
+                let address[0] = (address[0] & 255) | Output.shift8(bits);
+            } else {
+                let address[0] = (address[0] & (~255)) | bits;
+            }
+            let address = address + 32;
+            let i = i + 1;
+        }
+        return;
+    }
+
+    // Returns x * 256, cheaper than Math.multiply.
+    function int shift8(int x) {
+        var int i;
+        while (i < 8) {
+            let x = x + x;
+            let i = i + 1;
+        }
+        return x;
     }
 }

@@ -1,0 +1,72 @@
+/** 猜數字：電腦想一個 1 到 100 的數字，玩家依照提示縮小範圍，猜中後顯示次數。 */
+class GuessGame {
+    field int secret;       // 答案
+    field int low, high;    // 目前可能的範圍
+    field int tries;        // 猜了幾次
+
+    constructor GuessGame new() {
+        let low = 1;
+        let high = 100;
+        return this;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    /** Jack 沒有亂數，所以用玩家按鍵前等待的時間當作亂數來源。 */
+    method void pickSecret() {
+        var int seed;
+        do Output.printString("Press any key to start");
+        while (Keyboard.keyPressed() = 0) {
+            let seed = seed + 7;
+            if (seed > 9999) {
+                let seed = seed - 9999;
+            }
+        }
+        while (~(Keyboard.keyPressed() = 0)) {
+        }
+        let secret = seed - ((seed / 100) * 100) + 1;
+        do Output.println();
+        return;
+    }
+
+    /** 畫一條橫條表示目前剩下的範圍，每個數字佔 5 個像素。 */
+    method void drawRange() {
+        do Screen.setColor(false);
+        do Screen.drawRectangle(0, 240, 511, 250);
+        do Screen.setColor(true);
+        do Screen.drawRectangle(low * 5, 240, (high * 5) + 4, 250);
+        return;
+    }
+
+    method void run() {
+        var int guess;
+        do pickSecret();
+        while (~(guess = secret)) {
+            do drawRange();
+            do Output.printInt(low);
+            do Output.printString(" to ");
+            do Output.printInt(high);
+            let guess = Keyboard.readInt(", your guess: ");
+            let tries = tries + 1;
+            if ((guess < low) | (guess > high)) {
+                do Output.printString("Out of range. ");
+            } else {
+                if (guess < secret) {
+                    do Output.printString("Too small. ");
+                    let low = guess + 1;
+                }
+                if (guess > secret) {
+                    do Output.printString("Too big. ");
+                    let high = guess - 1;
+                }
+            }
+        }
+        do Output.printString("Correct! Tries: ");
+        do Output.printInt(tries);
+        do Output.println();
+        return;
+    }
+}

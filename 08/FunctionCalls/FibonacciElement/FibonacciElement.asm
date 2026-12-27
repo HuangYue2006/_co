@@ -1,0 +1,266 @@
+@256
+D=A
+@SP
+M=D
+@0
+D=A
+@R14
+M=D
+@Sys.init
+D=A
+@R13
+M=D
+@$$RET0
+D=A
+@$$CALL
+0;JMP
+($$RET0)
+// function Main.fibonacci 0
+(Main.fibonacci)
+// push argument 0
+@ARG
+A=M
+D=M
+@SP
+AM=M+1
+A=A-1
+M=D
+// push constant 2
+@2
+D=A
+@SP
+AM=M+1
+A=A-1
+M=D
+// lt
+@SP
+AM=M-1
+D=M
+A=A-1
+D=M-D
+M=-1
+@$$CMP1
+D;JLT
+@SP
+A=M-1
+M=0
+($$CMP1)
+// if-goto N_LT_2
+@SP
+AM=M-1
+D=M
+@Main.fibonacci$N_LT_2
+D;JNE
+// goto N_GE_2
+@Main.fibonacci$N_GE_2
+0;JMP
+// label N_LT_2
+(Main.fibonacci$N_LT_2)
+// push argument 0
+@ARG
+A=M
+D=M
+@SP
+AM=M+1
+A=A-1
+M=D
+// return
+@$$RETURN
+0;JMP
+// label N_GE_2
+(Main.fibonacci$N_GE_2)
+// push argument 0
+@ARG
+A=M
+D=M
+@SP
+AM=M+1
+A=A-1
+M=D
+// push constant 2
+@2
+D=A
+@SP
+AM=M+1
+A=A-1
+M=D
+// sub
+@SP
+AM=M-1
+D=M
+A=A-1
+M=M-D
+// call Main.fibonacci 1
+@1
+D=A
+@R14
+M=D
+@Main.fibonacci
+D=A
+@R13
+M=D
+@$$RET2
+D=A
+@$$CALL
+0;JMP
+($$RET2)
+// push argument 0
+@ARG
+A=M
+D=M
+@SP
+AM=M+1
+A=A-1
+M=D
+// push constant 1
+@1
+D=A
+@SP
+AM=M+1
+A=A-1
+M=D
+// sub
+@SP
+AM=M-1
+D=M
+A=A-1
+M=M-D
+// call Main.fibonacci 1
+@1
+D=A
+@R14
+M=D
+@Main.fibonacci
+D=A
+@R13
+M=D
+@$$RET3
+D=A
+@$$CALL
+0;JMP
+($$RET3)
+// add
+@SP
+AM=M-1
+D=M
+A=A-1
+M=D+M
+// return
+@$$RETURN
+0;JMP
+// function Sys.init 0
+(Sys.init)
+// push constant 4
+@4
+D=A
+@SP
+AM=M+1
+A=A-1
+M=D
+// call Main.fibonacci 1
+@1
+D=A
+@R14
+M=D
+@Main.fibonacci
+D=A
+@R13
+M=D
+@$$RET4
+D=A
+@$$CALL
+0;JMP
+($$RET4)
+// label END
+(Sys.init$END)
+// goto END
+@Sys.init$END
+0;JMP
+($$END)
+@$$END
+0;JMP
+($$CALL)
+@SP
+AM=M+1
+A=A-1
+M=D
+@LCL
+D=M
+@SP
+AM=M+1
+A=A-1
+M=D
+@ARG
+D=M
+@SP
+AM=M+1
+A=A-1
+M=D
+@THIS
+D=M
+@SP
+AM=M+1
+A=A-1
+M=D
+@THAT
+D=M
+@SP
+AM=M+1
+A=A-1
+M=D
+@SP
+D=M
+@LCL
+M=D
+@R14
+D=D-M
+@5
+D=D-A
+@ARG
+M=D
+@R13
+A=M
+0;JMP
+($$RETURN)
+@LCL
+D=M
+@R13
+M=D
+@5
+A=D-A
+D=M
+@R14
+M=D
+@SP
+AM=M-1
+D=M
+@ARG
+A=M
+M=D
+@ARG
+D=M+1
+@SP
+M=D
+@R13
+AM=M-1
+D=M
+@THAT
+M=D
+@R13
+AM=M-1
+D=M
+@THIS
+M=D
+@R13
+AM=M-1
+D=M
+@ARG
+M=D
+@R13
+AM=M-1
+D=M
+@LCL
+M=D
+@R14
+A=M
+0;JMP

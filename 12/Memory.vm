@@ -1,0 +1,324 @@
+function Memory.init 0
+push constant 0
+pop static 0
+push constant 2048
+pop static 1
+push constant 0
+push static 1
+add
+push constant 14335
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 1
+push static 1
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 0
+return
+function Memory.peek 0
+push argument 0
+push static 0
+add
+pop pointer 1
+push that 0
+return
+function Memory.poke 0
+push argument 0
+push static 0
+add
+push argument 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 0
+return
+function Memory.alloc 3
+push argument 0
+push constant 1
+lt
+not
+if-goto ELSE0
+push constant 5
+call Sys.error 1
+pop temp 0
+label ELSE0
+push static 1
+pop local 1
+label WHILE1
+push local 1
+push constant 0
+eq
+not
+not
+if-goto ENDWHILE1
+push constant 0
+push local 1
+add
+pop pointer 1
+push that 0
+push argument 0
+push constant 1
+add
+gt
+not
+if-goto ELSE2
+push constant 0
+push local 1
+add
+push constant 0
+push local 1
+add
+pop pointer 1
+push that 0
+push argument 0
+sub
+push constant 1
+sub
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 1
+push constant 0
+push local 1
+add
+pop pointer 1
+push that 0
+add
+push constant 1
+add
+pop local 2
+push constant 0
+push local 2
+add
+push argument 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 2
+push constant 1
+add
+return
+label ELSE2
+push constant 0
+push local 1
+add
+pop pointer 1
+push that 0
+push argument 0
+lt
+not
+not
+if-goto ELSE3
+push local 0
+push constant 0
+eq
+not
+if-goto ELSE4
+push constant 1
+push local 1
+add
+pop pointer 1
+push that 0
+pop static 1
+goto ENDIF4
+label ELSE4
+push constant 1
+push local 0
+add
+push constant 1
+push local 1
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+label ENDIF4
+push local 1
+push constant 1
+add
+return
+label ELSE3
+push local 1
+pop local 0
+push constant 1
+push local 1
+add
+pop pointer 1
+push that 0
+pop local 1
+goto WHILE1
+label ENDWHILE1
+push constant 6
+call Sys.error 1
+pop temp 0
+push constant 0
+return
+function Memory.deAlloc 3
+push argument 0
+push constant 1
+sub
+pop local 0
+push static 1
+pop local 2
+label WHILE0
+push local 2
+push constant 0
+eq
+not
+push local 2
+push local 0
+lt
+and
+not
+if-goto ENDWHILE0
+push local 2
+pop local 1
+push constant 1
+push local 2
+add
+pop pointer 1
+push that 0
+pop local 2
+goto WHILE0
+label ENDWHILE0
+push constant 1
+push local 0
+add
+push local 2
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 1
+push constant 0
+eq
+not
+if-goto ELSE1
+push local 0
+pop static 1
+goto ENDIF1
+label ELSE1
+push constant 1
+push local 1
+add
+push local 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+label ENDIF1
+push local 2
+push constant 0
+eq
+not
+push local 0
+push constant 0
+push local 0
+add
+pop pointer 1
+push that 0
+add
+push constant 1
+add
+push local 2
+eq
+and
+not
+if-goto ELSE2
+push constant 0
+push local 0
+add
+push constant 0
+push local 0
+add
+pop pointer 1
+push that 0
+push constant 0
+push local 2
+add
+pop pointer 1
+push that 0
+add
+push constant 1
+add
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 1
+push local 0
+add
+push constant 1
+push local 2
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+label ELSE2
+push local 1
+push constant 0
+eq
+not
+push local 1
+push constant 0
+push local 1
+add
+pop pointer 1
+push that 0
+add
+push constant 1
+add
+push local 0
+eq
+and
+not
+if-goto ELSE3
+push constant 0
+push local 1
+add
+push constant 0
+push local 1
+add
+pop pointer 1
+push that 0
+push constant 0
+push local 0
+add
+pop pointer 1
+push that 0
+add
+push constant 1
+add
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 1
+push local 1
+add
+push constant 1
+push local 0
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+label ELSE3
+push constant 0
+return

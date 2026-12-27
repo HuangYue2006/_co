@@ -11,53 +11,135 @@
  */
 class String {
 
+    field Array str;
+    field int len, capacity;
+
     /** constructs a new empty string with a maximum length of maxLength
      *  and initial length of 0. */
     constructor String new(int maxLength) {
+        if (maxLength < 0) {
+            do Sys.error(14);
+        }
+        if (maxLength > 0) {                // zero capacity: no array needed
+            let str = Array.new(maxLength);
+        }
+        let capacity = maxLength;
+        let len = 0;
+        return this;
     }
 
     /** Disposes this string. */
     method void dispose() {
+        if (capacity > 0) {
+            do str.dispose();
+        }
+        do Memory.deAlloc(this);
+        return;
     }
 
     /** Returns the current length of this string. */
     method int length() {
+        return len;
     }
 
     /** Returns the character at the j-th location of this string. */
     method char charAt(int j) {
+        if ((j < 0) | (j > (len - 1))) {
+            do Sys.error(15);
+        }
+        return str[j];
     }
 
     /** Sets the character at the j-th location of this string to c. */
     method void setCharAt(int j, char c) {
+        if ((j < 0) | (j > (len - 1))) {
+            do Sys.error(16);
+        }
+        let str[j] = c;
+        return;
     }
 
     /** Appends c to this string's end and returns this string. */
     method String appendChar(char c) {
+        if (len = capacity) {
+            do Sys.error(17);
+        }
+        let str[len] = c;
+        let len = len + 1;
+        return this;
     }
 
     /** Erases the last character from this string. */
     method void eraseLastChar() {
+        if (len = 0) {
+            do Sys.error(18);
+        }
+        let len = len - 1;
+        return;
     }
 
     /** Returns the integer value of this string, 
      *  until a non-digit character is detected. */
     method int intValue() {
+        var int i, value, d;
+        var boolean negative, digit;
+        if (len = 0) { return 0; }
+        if (str[0] = 45) {                  // '-'
+            let negative = true;
+            let i = 1;
+        }
+        let digit = true;
+        while ((i < len) & digit) {
+            let d = str[i] - 48;
+            if ((d < 0) | (d > 9)) {
+                let digit = false;
+            } else {
+                let value = (value * 10) + d;
+                let i = i + 1;
+            }
+        }
+        if (negative) { return -value; }
+        return value;
     }
 
     /** Sets this string to hold a representation of the given value. */
     method void setInt(int val) {
+        var int q;
+        let len = 0;
+        if (val < 0) {
+            do appendChar(45);              // '-'
+            let q = -(val / 10);            // peel one digit first, so that -32768 works too
+            if (q > 0) { do appendDigits(q); }
+            do appendChar(48 - (val + (q * 10)));
+        } else {
+            do appendDigits(val);
+        }
+        return;
     }
 
     /** Returns the new line character. */
     function char newLine() {
+        return 128;
     }
 
     /** Returns the backspace character. */
     function char backSpace() {
+        return 129;
     }
 
     /** Returns the double quote (") character. */
     function char doubleQuote() {
+        return 34;
+    }
+
+    // Appends the decimal digits of n (n >= 0), most significant first.
+    method void appendDigits(int n) {
+        var int q;
+        let q = n / 10;
+        if (q > 0) {
+            do appendDigits(q);
+        }
+        do appendChar(48 + n - (q * 10));
+        return;
     }
 }

@@ -15,6 +15,16 @@ class Math {
 
     // Initializes the Math library.
     function void init() {
+        var int i, p;
+        let n = 16;
+        let powersOfTwo = Array.new(n);
+        let p = 1;
+        while (i < n) {
+            let powersOfTwo[i] = p;
+            let p = p + p;
+            let i = i + 1;
+        }
+        return;
     }
 
     /** Returns the product of x and y. 
@@ -22,6 +32,15 @@ class Math {
      *  in an expression, it handles it by invoking this method. 
      *  Thus, in Jack, x * y and Math.multiply(x,y) return the same value. */
     function int multiply(int x, int y) {
+        var int sum, i;                     // shift-and-add
+        while (i < n) {
+            if (~((y & powersOfTwo[i]) = 0)) {
+                let sum = sum + x;
+            }
+            let x = x + x;
+            let i = i + 1;
+        }
+        return sum;
     }
 
     /** Returns the integer part of x / y.
@@ -29,21 +48,73 @@ class Math {
      *  an an expression, it handles it by invoking this method.
      *  Thus, x/y and Math.divide(x,y) return the same value. */
     function int divide(int x, int y) {
+        var int q, min;
+        let min = ~32767;                   // -32768 has no positive counterpart
+        if (y = 0) {
+            do Sys.error(3);
+        }
+        if (y = min) {
+            if (x = min) { return 1; }
+            return 0;
+        }
+        if (x = min) {                      // move x one step toward 0, then fix the result
+            if (y < 0) { return Math.divide(x - y, y) + 1; }
+            return Math.divide(x + y, y) - 1;
+        }
+        let q = Math.divPositive(Math.abs(x), Math.abs(y));
+        if ((x < 0) = (y < 0)) {
+            return q;
+        }
+        return -q;
     }
 
     /** Returns the integer part of the square root of x. */
     function int sqrt(int x) {
+        var int y, j, t, sq;                // binary search, from the high bit down
+        if (x < 0) {
+            do Sys.error(4);
+        }
+        let j = 7;
+        while (~(j < 0)) {
+            let t = y + powersOfTwo[j];
+            let sq = t * t;
+            if ((sq > 0) & (~(sq > x))) {   // sq < 0 means overflow
+                let y = t;
+            }
+            let j = j - 1;
+        }
+        return y;
     }
 
     /** Returns the greater value. */
     function int max(int a, int b) {
+        if (a > b) { return a; }
+        return b;
     }
 
     /** Returns the smaller value. */
     function int min(int a, int b) {
+        if (a < b) { return a; }
+        return b;
     }
 
     /** Returns the absolute value of x. */
     function int abs(int x) {
+        if (x < 0) { return -x; }
+        return x;
+    }
+
+    // x / y for x >= 0, y > 0: solve for 2y first, then adjust by one y.
+    function int divPositive(int x, int y) {
+        var int q;
+        if ((y > x) | (y < 0)) {            // y < 0: doubling y overflowed
+            return 0;
+        }
+        let q = Math.divPositive(x, y + y);
+        let q = q + q;
+        if ((x - (q * y)) < y) {
+            return q;
+        }
+        return q + 1;
     }
 }

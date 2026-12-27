@@ -1,0 +1,10 @@
+/** 猜數字遊戲的進入點。 */
+class Main {
+    function void main() {
+        var GuessGame game;
+        let game = GuessGame.new();
+        do game.run();
+        do game.dispose();
+        return;
+    }
+}
